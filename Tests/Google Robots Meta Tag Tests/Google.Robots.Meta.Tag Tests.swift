@@ -1,0 +1,179 @@
+import Google_Robots_Meta_Tag
+import Testing
+
+enum `Google.Robots.Meta.Tag Tests` {}
+
+extension `Google.Robots.Meta.Tag Tests` {
+    @Suite struct Test {
+        @Suite struct Unit {}
+        @Suite struct `Edge Case` {}
+    }
+}
+
+typealias Tag = Google.Robots.Meta.Tag
+
+extension `Google.Robots.Meta.Tag Tests` {
+
+    static func refusal(_ value: String) -> Tag.Error? {
+        do throws(Tag.Error) {
+            _ = try Tag(parsing: value)
+            return nil
+        } catch {
+            return error
+        }
+    }
+
+    static let every: [(Tag.Directive, String)] = [
+        (.all, "all"),
+        (.noindex, "noindex"),
+        (.nofollow, "nofollow"),
+        (Tag.Directive.none, "none"),
+        (.nosnippet, "nosnippet"),
+        (.indexifembedded, "indexifembedded"),
+        (.maxSnippet(.maximum(20)), "max-snippet:20"),
+        (.maxImagePreview(Tag.Preview.none), "max-image-preview:none"),
+        (.maxImagePreview(.standard), "max-image-preview:standard"),
+        (.maxImagePreview(.large), "max-image-preview:large"),
+        (.maxVideoPreview(.maximum(30)), "max-video-preview:30"),
+        (.notranslate, "notranslate"),
+        (.noimageindex, "noimageindex"),
+        (.unavailableAfter("2020-09-21"), "unavailable_after: 2020-09-21"),
+    ]
+}
+
+extension `Google.Robots.Meta.Tag Tests`.Test.Unit {
+
+    @Test(arguments: `Google.Robots.Meta.Tag Tests`.every)
+    func `each directive round trips`(directive: Tag.Directive, text: String) throws {
+        let tag = Tag([directive])
+        #expect(tag.description == text)
+        #expect(try Tag(parsing: text) == tag)
+        #expect(try Tag(name: "robots", content: text) == tag)
+    }
+
+    @Test
+    func `every directive in one tag round trips`() throws {
+        let tag = Tag(`Google.Robots.Meta.Tag Tests`.every.map(\.0))
+        #expect(try Tag(parsing: tag.description) == tag)
+    }
+
+    @Test
+    func `a tag scoped to a user agent`() throws {
+        let tag = try Tag(parsing: "googlebot: noindex, nofollow")
+        #expect(tag.crawler == .googlebot)
+        #expect(tag.directives == [.noindex, .nofollow])
+        #expect(tag.description == "googlebot: noindex, nofollow")
+        #expect(tag.name == "googlebot")
+        #expect(tag.content == "noindex, nofollow")
+        #expect(try Tag(name: tag.name, content: tag.content) == tag)
+    }
+
+    @Test
+    func `a scoped tag holds directives that take values`() throws {
+        let value = "googlebot-news: max-snippet:-1, unavailable_after: 25 Jun 2010 15:00:00 PST"
+        let tag = try Tag(parsing: value)
+        #expect(tag.crawler == .googlebotNews)
+        #expect(tag.directives == [.maxSnippet(.unlimited), .unavailableAfter("25 Jun 2010 15:00:00 PST")])
+    }
+
+    @Test
+    func `an unscoped tag addresses every crawler`() throws {
+        let tag = try Tag(parsing: "max-snippet:20, max-image-preview:large")
+        #expect(tag.crawler == nil)
+        #expect(tag.name == "robots")
+        #expect(tag.description == "max-snippet:20, max-image-preview:large")
+    }
+
+    @Test(arguments: [
+        Tag.Limit.unlimited, .maximum(0), .maximum(1), .maximum(160), .maximum(.max),
+    ])
+    func `numeric limits round trip`(limit: Tag.Limit) throws {
+        for directive in [Tag.Directive.maxSnippet(limit), .maxVideoPreview(limit)] {
+            let tag = Tag([directive])
+            #expect(try Tag(parsing: tag.description) == tag)
+        }
+    }
+
+    @Test
+    func `-1 is unlimited, and a maximum is written in digits`() throws {
+        #expect(Tag.Limit.unlimited.description == "-1")
+        #expect(Tag.Limit.maximum(0).description == "0")
+        let tag = try Tag(parsing: "max-snippet:-1, max-video-preview:0")
+        #expect(tag.directives == [.maxSnippet(.unlimited), .maxVideoPreview(.maximum(0))])
+    }
+
+    @Test(arguments: [
+        "2020-09-21",
+        "2020-09-21T15:00:00Z",
+        "25 Jun 2010 15:00:00 PST",
+        "Sun, 06 Nov 1994 08:49:37 GMT",
+        "Sunday, 06-Nov-94 08:49:37 GMT",
+    ])
+    func `a date for unavailable_after round trips`(date: String) throws {
+        let tag = Tag(crawler: .googlebot, [.noindex, .unavailableAfter(date), .nofollow])
+        #expect(tag.description == "googlebot: noindex, unavailable_after: \(date), nofollow")
+        #expect(try Tag(parsing: tag.description) == tag)
+    }
+
+    @Test(arguments: [
+        ("", Tag.Error.empty),
+        ("googlebot:", .empty),
+        ("noindex,", .emptyDirective),
+        ("noindex,,nofollow", .emptyDirective),
+        ("noarchive", .unknown("noarchive")),
+        ("googlebot: noindex, otherbot: nofollow", .unknown("otherbot")),
+        ("max-snippet", .missingValue("max-snippet")),
+        ("max-snippet:", .missingValue("max-snippet")),
+        ("unavailable_after", .missingValue("unavailable_after")),
+        ("noindex: yes", .unexpectedValue("noindex")),
+        ("max-snippet:-2", .invalidLimit("-2")),
+        ("max-snippet:-0", .invalidLimit("-0")),
+        ("max-snippet:+5", .invalidLimit("+5")),
+        ("max-video-preview:ten", .invalidLimit("ten")),
+        ("max-snippet:99999999999999999999999", .invalidLimit("99999999999999999999999")),
+        ("max-image-preview:huge", .invalidPreview("huge")),
+    ])
+    func `a malformed value is refused`(value: String, refusal: Tag.Error) {
+        #expect(`Google.Robots.Meta.Tag Tests`.refusal(value) == refusal)
+    }
+}
+
+extension `Google.Robots.Meta.Tag Tests`.Test.`Edge Case` {
+
+    @Test
+    func `names, values and the crawler are read without regard to case`() throws {
+        let tag = try Tag(parsing: "GoogleBot: NOINDEX, Max-Image-Preview:LARGE")
+        #expect(tag.crawler == .googlebot)
+        #expect(tag.crawler?.name == "GoogleBot")
+        #expect(tag.directives == [.noindex, .maxImagePreview(.large)])
+        #expect(try Tag(name: "ROBOTS", content: "NoFollow").crawler == nil)
+    }
+
+    @Test
+    func `whitespace around directives and colons is skipped`() throws {
+        let tag = try Tag(parsing: "  googlebot :noindex ,\tmax-snippet : 20  ")
+        #expect(tag == Tag(crawler: .googlebot, [.noindex, .maxSnippet(.maximum(20))]))
+    }
+
+    @Test
+    func `a meta element's content holds no crawler`() {
+        #expect(throws: Tag.Error.unknown("googlebot")) {
+            try Tag(name: "robots", content: "googlebot: noindex")
+        }
+        #expect(throws: Tag.Error.invalidCrawler("google bot")) {
+            try Tag(name: "google bot", content: "noindex")
+        }
+    }
+
+    @Test
+    func `a crawler named like a directive is no crawler`() {
+        let refusal = `Google.Robots.Meta.Tag Tests`.refusal("max-snippet: noindex")
+        #expect(refusal == .invalidLimit("noindex"))
+    }
+
+    @Test
+    func `the header and meta names`() {
+        #expect(Tag.header == "X-Robots-Tag")
+        #expect(Tag.robots == "robots")
+    }
+}

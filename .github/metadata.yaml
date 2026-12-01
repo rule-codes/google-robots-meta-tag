@@ -1,0 +1,12 @@
+# .github/metadata.yaml
+description: "Swift implementation of Google's robots meta tag and X-Robots-Tag directives."
+topics:
+  - standards
+  - google
+  - robots
+  - x-robots-tag
+  - seo
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards

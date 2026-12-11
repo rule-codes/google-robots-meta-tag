@@ -1,3 +1,3 @@
 extension Google.Robots {
-    public enum Meta {}
+    @frozen public enum Meta {}
 }

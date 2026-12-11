@@ -1,6 +1,5 @@
 extension Google.Robots.Meta.Tag {
-    /// The value of `max-snippet` (characters) and `max-video-preview` (seconds), written `-1` when unlimited.
-    public enum Limit: Sendable, Hashable {
+    @frozen public enum Limit: Sendable, Hashable {
         case unlimited
         case maximum(UInt)
     }

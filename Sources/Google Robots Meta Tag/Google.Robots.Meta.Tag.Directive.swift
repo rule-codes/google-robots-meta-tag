@@ -1,5 +1,5 @@
 extension Google.Robots.Meta.Tag {
-    public enum Directive: Sendable, Hashable {
+    @frozen public enum Directive: Sendable, Hashable {
         case all
         case noindex
         case nofollow

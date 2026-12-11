@@ -1,3 +1,3 @@
 extension Google {
-    public enum Robots {}
+    @frozen public enum Robots {}
 }

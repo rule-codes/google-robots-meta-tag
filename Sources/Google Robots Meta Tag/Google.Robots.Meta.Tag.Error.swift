@@ -1,5 +1,5 @@
 extension Google.Robots.Meta.Tag {
-    public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case empty
         case emptyDirective
         case invalidCrawler(String)

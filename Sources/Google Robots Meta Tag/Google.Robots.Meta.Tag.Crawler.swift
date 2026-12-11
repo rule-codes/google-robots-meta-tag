@@ -1,6 +1,5 @@
 extension Google.Robots.Meta.Tag {
-    /// A user-agent token that scopes a directive list, compared without regard to case.
-    public struct Crawler: Sendable {
+    @frozen public struct Crawler: Sendable {
         public let name: String
 
         public init?(_ name: String) {

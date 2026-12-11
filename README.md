@@ -1,15 +1,30 @@
 # google-robots-meta-tag
 
-Use this package when you write or read the indexing rules Google documents for the robots meta tag and the `X-Robots-Tag` HTTP header (https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag). Build a `Google.Robots.Meta.Tag`, the value of the tag or header, from `Google.Robots.Meta.Tag.Directive`s, optionally scoped to a `Google.Robots.Meta.Tag.Crawler`, and write it with `description` for the header, or with `name` and `content` for the meta element. Read a header value with `Google.Robots.Meta.Tag(parsing:)` and a meta element with `Google.Robots.Meta.Tag(name:content:)`; both refuse a value that breaks the format with a `Google.Robots.Meta.Tag.Error`. `Google.Robots.Meta.Tag.header` is `X-Robots-Tag` and `Google.Robots.Meta.Tag.robots` is `robots`. The package declares the `Google`, `Google.Robots` and `Google.Robots.Meta` namespaces, as no other package declares them yet; `Google` moves to google when that package exists.
+Use this package when you write or read the indexing rules Google documents for the robots meta tag and the X-Robots-Tag HTTP header (https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag).
 
-## Laws
+Class: standard.
 
-- The directives are Google's: `all`, `noindex`, `nofollow`, `none`, `nosnippet`, `indexifembedded`, `max-snippet:`, `max-image-preview:` (`none`, `standard`, `large`), `max-video-preview:`, `notranslate`, `noimageindex` and `unavailable_after:`. Any other name is refused as `unknown`, including the rules Google lists as unused (`noarchive`, `nocache`, `nositelinkssearchbox`).
-- The directives are comma-separated; spaces and tabs around a directive, its name and its value are skipped. A value with no directives is refused as `empty`, an empty item as `emptyDirective`. Names, values and the crawler are read without regard to case; `description` writes names and values in lower case and keeps the crawler as written. Two crawlers that differ only in case are equal.
-- In a header value, a token before the first colon that is not a directive name is the crawler (`googlebot: noindex`); a token holds letters, digits, `-`, `_` and `.`. One value holds one crawler; a second (`googlebot: noindex, otherbot: nofollow`) is refused as `unknown`, so write one header for each crawler. In a meta element the crawler is the `name`, `robots` meaning every crawler, and the `content` holds no crawler. A meta `name` that is not a token is refused as `invalidCrawler`.
-- A directive that takes a value and has none is refused as `missingValue`; a directive that takes none and has one is refused as `unexpectedValue`.
-- `max-snippet` counts characters and `max-video-preview` seconds. Both take a `Google.Robots.Meta.Tag.Limit`: `.unlimited`, written `-1`, or `.maximum(n)`, written in decimal digits. `0` asks for no snippet or a static image at most. Anything else, `-2`, `-0` and `+5` included, is refused as `invalidLimit`. `description` writes these with no space after the colon, as Google's examples do.
-- `max-image-preview` takes `none`, `standard` or `large`; anything else is refused as `invalidPreview`.
-- Google accepts any widely adopted date format for `unavailable_after` (RFC 822, RFC 850 and ISO 8601 among them) and gives no grammar, so the date is kept as written, trimmed, and is not interpreted. RFC 822 and RFC 850 dates hold a comma: an item after `unavailable_after` whose name is not a directive name continues the date. `description` writes one space after the colon, as Google's examples do.
-- What Google does with the directives (the more restrictive rule wins, rules for several crawlers add up) is not applied: a tag keeps its directives in order, repeats and conflicts included.
-- A tag read from a value `description` wrote renders back to the same value, and a built tag whose date has no leading or trailing space reads back to the same tag.
+## Products
+
+- `Google Robots Meta Tag` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Google_Robots_Meta_Tag
+
+- `Google.Robots` (enum)
+- `Google.Robots.Meta` (enum)
+- `Google.Robots.Meta.Tag` (struct)
+- `Google.Robots.Meta.Tag.Crawler` (struct)
+- `Google.Robots.Meta.Tag.Directive` (enum)
+- `Google.Robots.Meta.Tag.Error` (enum)
+- `Google.Robots.Meta.Tag.Limit` (enum)
+- `Google.Robots.Meta.Tag.Preview` (enum)

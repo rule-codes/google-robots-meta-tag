@@ -1,5 +1,4 @@
 extension Google.Robots.Meta.Tag {
-    /// Reads an `X-Robots-Tag` value, with or without a leading crawler.
     public init(parsing value: some StringProtocol) throws(Error) {
         var text = Substring(value).trimmed
         var crawler: Google.Robots.Meta.Tag.Crawler?
@@ -15,7 +14,6 @@ extension Google.Robots.Meta.Tag {
         self.init(crawler: crawler, try Self.directives(in: text))
     }
 
-    /// Reads a meta element's `name` and `content`. The name `robots` addresses every crawler.
     public init(name: some StringProtocol, content: some StringProtocol) throws(Error) {
         let name = Substring(name).trimmed
         var crawler: Google.Robots.Meta.Tag.Crawler?
@@ -84,7 +82,6 @@ extension Google.Robots.Meta.Tag {
 }
 
 extension Google.Robots.Meta.Tag.Directive {
-    /// Each directive name, lowercased, with a representative directive of its kind.
     static let names: [String: Google.Robots.Meta.Tag.Directive] = Dictionary(
         uniqueKeysWithValues: [
             Self.all, .noindex, .nofollow, .none, .nosnippet, .indexifembedded,
@@ -115,7 +112,6 @@ extension Substring {
         return slice
     }
 
-    /// The lowercased name before the first colon, and the text after that colon when there is one.
     var directive: (name: String, value: Substring?) {
         guard let colon = firstIndex(of: ":") else { return (trimmed.lowercased(), nil) }
         return (self[..<colon].trimmed.lowercased(), self[index(after: colon)...])

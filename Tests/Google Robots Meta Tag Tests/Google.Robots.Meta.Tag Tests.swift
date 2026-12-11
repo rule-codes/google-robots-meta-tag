@@ -121,6 +121,8 @@ extension `Google.Robots.Meta.Tag Tests`.Test.Unit {
         ("noindex,", .emptyDirective),
         ("noindex,,nofollow", .emptyDirective),
         ("noarchive", .unknown("noarchive")),
+        ("nocache", .unknown("nocache")),
+        ("nositelinkssearchbox", .unknown("nositelinkssearchbox")),
         ("googlebot: noindex, otherbot: nofollow", .unknown("otherbot")),
         ("max-snippet", .missingValue("max-snippet")),
         ("max-snippet:", .missingValue("max-snippet")),
@@ -175,5 +177,28 @@ extension `Google.Robots.Meta.Tag Tests`.Test.`Edge Case` {
     func `the header and meta names`() {
         #expect(Tag.header == "X-Robots-Tag")
         #expect(Tag.robots == "robots")
+    }
+}
+
+extension `Google.Robots.Meta.Tag Tests`.Test.`Edge Case` {
+
+    @Test
+    func `description writes names and values in lower case and keeps the crawler as written`() throws {
+        let tag = try Tag(parsing: "GoogleBot: NOINDEX, Max-Image-Preview:LARGE")
+        #expect(tag.description == "GoogleBot: noindex, max-image-preview:large")
+    }
+
+    @Test
+    func `a date for unavailable_after is kept as written, trimmed`() throws {
+        let tag = try Tag(parsing: "unavailable_after:   25 jun 2010 15:00:00 pst  ")
+        #expect(tag.directives == [.unavailableAfter("25 jun 2010 15:00:00 pst")])
+    }
+
+    @Test
+    func `a tag keeps its directives in order, repeats and conflicts included`() throws {
+        let tag = try Tag(parsing: "noindex, all, noindex, max-snippet:0, max-snippet:-1")
+        #expect(
+            tag.directives == [.noindex, .all, .noindex, .maxSnippet(.maximum(0)), .maxSnippet(.unlimited)]
+        )
     }
 }

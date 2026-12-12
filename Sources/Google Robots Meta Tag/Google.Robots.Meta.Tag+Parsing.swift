@@ -31,8 +31,13 @@ extension Google.Robots.Meta.Tag {
     private static func directives(in text: Substring) throws(Error) -> [Google.Robots.Meta.Tag.Directive] {
         guard !text.trimmed.isEmpty else { throw .empty }
         var directives: [Google.Robots.Meta.Tag.Directive] = []
+        directives.reserveCapacity(text.utf8.count { $0 == UInt8(ascii: ",") } + 1)
         var date: Substring?
-        for segment in text.split(separator: ",", omittingEmptySubsequences: false) {
+        var remaining: Substring? = text
+        while let rest = remaining {
+            let comma = rest.firstIndex(of: ",")
+            let segment = comma.map { rest[..<$0] } ?? rest
+            remaining = comma.map { rest[rest.index(after: $0)...] }
             let (name, raw) = segment.directive
             if let pending = date, Google.Robots.Meta.Tag.Directive.names[name] == nil, !segment.trimmed.isEmpty {
                 date = pending + "," + segment

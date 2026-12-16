@@ -1,11 +1,11 @@
-extension Google.Robots.Meta.Tag {
+extension Google.RobotsMetaTag {
     public init(parsing value: some StringProtocol) throws(Error) {
         var text = Substring(value).trimmed
-        var crawler: Google.Robots.Meta.Tag.Crawler?
+        var crawler: Google.RobotsMetaTag.Crawler?
         if let colon = text.firstIndex(of: ":") {
             let prefix = text[..<colon].trimmed
-            if Google.Robots.Meta.Tag.Directive.names[prefix.lowercased()] == nil,
-                let named = Google.Robots.Meta.Tag.Crawler(String(prefix))
+            if Google.RobotsMetaTag.Directive.names[prefix.lowercased()] == nil,
+                let named = Google.RobotsMetaTag.Crawler(String(prefix))
             {
                 crawler = named
                 text = text[text.index(after: colon)...]
@@ -16,9 +16,9 @@ extension Google.Robots.Meta.Tag {
 
     public init(name: some StringProtocol, content: some StringProtocol) throws(Error) {
         let name = Substring(name).trimmed
-        var crawler: Google.Robots.Meta.Tag.Crawler?
-        if name.lowercased() != Google.Robots.Meta.Tag.robots {
-            guard let named = Google.Robots.Meta.Tag.Crawler(String(name)) else {
+        var crawler: Google.RobotsMetaTag.Crawler?
+        if name.lowercased() != Google.RobotsMetaTag.robots {
+            guard let named = Google.RobotsMetaTag.Crawler(String(name)) else {
                 throw .invalidCrawler(String(name))
             }
             crawler = named
@@ -27,10 +27,10 @@ extension Google.Robots.Meta.Tag {
     }
 }
 
-extension Google.Robots.Meta.Tag {
-    private static func directives(in text: Substring) throws(Error) -> [Google.Robots.Meta.Tag.Directive] {
+extension Google.RobotsMetaTag {
+    private static func directives(in text: Substring) throws(Error) -> [Google.RobotsMetaTag.Directive] {
         guard !text.trimmed.isEmpty else { throw .empty }
-        var directives: [Google.Robots.Meta.Tag.Directive] = []
+        var directives: [Google.RobotsMetaTag.Directive] = []
         directives.reserveCapacity(text.utf8.count { $0 == UInt8(ascii: ",") } + 1)
         var date: Substring?
         var remaining: Substring? = text
@@ -39,7 +39,7 @@ extension Google.Robots.Meta.Tag {
             let segment = comma.map { rest[..<$0] } ?? rest
             remaining = comma.map { rest[rest.index(after: $0)...] }
             let (name, raw) = segment.directive
-            if let pending = date, Google.Robots.Meta.Tag.Directive.names[name] == nil, !segment.trimmed.isEmpty {
+            if let pending = date, Google.RobotsMetaTag.Directive.names[name] == nil, !segment.trimmed.isEmpty {
                 date = pending + "," + segment
                 continue
             }
@@ -48,7 +48,7 @@ extension Google.Robots.Meta.Tag {
                 date = nil
             }
             guard !name.isEmpty else { throw .emptyDirective }
-            guard let kind = Google.Robots.Meta.Tag.Directive.names[name] else { throw .unknown(name) }
+            guard let kind = Google.RobotsMetaTag.Directive.names[name] else { throw .unknown(name) }
             let value = raw?.trimmed
             switch kind {
             case .unavailableAfter:
@@ -63,7 +63,7 @@ extension Google.Robots.Meta.Tag {
 
             case .maxImagePreview:
                 guard let value, !value.isEmpty else { throw .missingValue(name) }
-                guard let preview = Google.Robots.Meta.Tag.Preview(rawValue: value.lowercased()) else {
+                guard let preview = Google.RobotsMetaTag.Preview(rawValue: value.lowercased()) else {
                     throw .invalidPreview(String(value))
                 }
                 directives.append(.maxImagePreview(preview))
@@ -79,15 +79,15 @@ extension Google.Robots.Meta.Tag {
         return directives
     }
 
-    private static func limit(_ name: String, _ value: Substring?) throws(Error) -> Google.Robots.Meta.Tag.Limit {
+    private static func limit(_ name: String, _ value: Substring?) throws(Error) -> Google.RobotsMetaTag.Limit {
         guard let value, !value.isEmpty else { throw .missingValue(name) }
-        guard let limit = Google.Robots.Meta.Tag.Limit(parsing: value) else { throw .invalidLimit(String(value)) }
+        guard let limit = Google.RobotsMetaTag.Limit(parsing: value) else { throw .invalidLimit(String(value)) }
         return limit
     }
 }
 
-extension Google.Robots.Meta.Tag.Directive {
-    static let names: [String: Google.Robots.Meta.Tag.Directive] = Dictionary(
+extension Google.RobotsMetaTag.Directive {
+    static let names: [String: Google.RobotsMetaTag.Directive] = Dictionary(
         uniqueKeysWithValues: [
             Self.all, .noindex, .nofollow, .none, .nosnippet, .indexifembedded,
             .maxSnippet(.unlimited), .maxImagePreview(.standard), .maxVideoPreview(.unlimited),
@@ -96,7 +96,7 @@ extension Google.Robots.Meta.Tag.Directive {
     )
 }
 
-extension Google.Robots.Meta.Tag.Limit {
+extension Google.RobotsMetaTag.Limit {
     init?(parsing text: Substring) {
         if text == "-1" {
             self = .unlimited

@@ -1,4 +1,4 @@
-extension Google.Robots.Meta.Tag {
+extension Google.RobotsMetaTag {
     @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case empty
         case emptyDirective

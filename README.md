@@ -20,11 +20,9 @@ Class: standard.
 
 ### Google_Robots_Meta_Tag
 
-- `Google.Robots` (enum)
-- `Google.Robots.Meta` (enum)
-- `Google.Robots.Meta.Tag` (struct)
-- `Google.Robots.Meta.Tag.Crawler` (struct)
-- `Google.Robots.Meta.Tag.Directive` (enum)
-- `Google.Robots.Meta.Tag.Error` (enum)
-- `Google.Robots.Meta.Tag.Limit` (enum)
-- `Google.Robots.Meta.Tag.Preview` (enum)
+- `Google.RobotsMetaTag` (struct)
+- `Google.RobotsMetaTag.Crawler` (struct)
+- `Google.RobotsMetaTag.Directive` (enum)
+- `Google.RobotsMetaTag.Error` (enum)
+- `Google.RobotsMetaTag.Limit` (enum)
+- `Google.RobotsMetaTag.Preview` (enum)

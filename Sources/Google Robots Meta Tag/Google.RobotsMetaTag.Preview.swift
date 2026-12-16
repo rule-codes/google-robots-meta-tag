@@ -1,4 +1,4 @@
-extension Google.Robots.Meta.Tag {
+extension Google.RobotsMetaTag {
     @frozen public enum Preview: String, Sendable, Hashable, CaseIterable {
         case none
         case standard
@@ -6,6 +6,6 @@ extension Google.Robots.Meta.Tag {
     }
 }
 
-extension Google.Robots.Meta.Tag.Preview: CustomStringConvertible {
+extension Google.RobotsMetaTag.Preview: CustomStringConvertible {
     public var description: String { rawValue }
 }

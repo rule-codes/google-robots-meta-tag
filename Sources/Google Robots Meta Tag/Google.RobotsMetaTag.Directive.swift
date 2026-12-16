@@ -1,4 +1,4 @@
-extension Google.Robots.Meta.Tag {
+extension Google.RobotsMetaTag {
     @frozen public enum Directive: Sendable, Hashable {
         case all
         case noindex
@@ -6,16 +6,16 @@ extension Google.Robots.Meta.Tag {
         case none
         case nosnippet
         case indexifembedded
-        case maxSnippet(Google.Robots.Meta.Tag.Limit)
-        case maxImagePreview(Google.Robots.Meta.Tag.Preview)
-        case maxVideoPreview(Google.Robots.Meta.Tag.Limit)
+        case maxSnippet(Google.RobotsMetaTag.Limit)
+        case maxImagePreview(Google.RobotsMetaTag.Preview)
+        case maxVideoPreview(Google.RobotsMetaTag.Limit)
         case notranslate
         case noimageindex
         case unavailableAfter(String)
     }
 }
 
-extension Google.Robots.Meta.Tag.Directive {
+extension Google.RobotsMetaTag.Directive {
     public var name: String {
         switch self {
         case .all: "all"
@@ -34,7 +34,7 @@ extension Google.Robots.Meta.Tag.Directive {
     }
 }
 
-extension Google.Robots.Meta.Tag.Directive: CustomStringConvertible {
+extension Google.RobotsMetaTag.Directive: CustomStringConvertible {
     public var description: String {
         switch self {
         case .maxSnippet(let limit), .maxVideoPreview(let limit):

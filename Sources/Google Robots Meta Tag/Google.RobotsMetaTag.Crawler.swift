@@ -1,4 +1,4 @@
-extension Google.Robots.Meta.Tag {
+extension Google.RobotsMetaTag {
     @frozen public struct Crawler: Sendable {
         public let name: String
 
@@ -9,7 +9,7 @@ extension Google.Robots.Meta.Tag {
     }
 }
 
-extension Google.Robots.Meta.Tag.Crawler {
+extension Google.RobotsMetaTag.Crawler {
     public static let googlebot = Self(unchecked: "googlebot")
     public static let googlebotNews = Self(unchecked: "googlebot-news")
 
@@ -29,7 +29,7 @@ extension Google.Robots.Meta.Tag.Crawler {
     }
 }
 
-extension Google.Robots.Meta.Tag.Crawler: Hashable {
+extension Google.RobotsMetaTag.Crawler: Hashable {
     public static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.name.lowercased() == rhs.name.lowercased()
     }
@@ -39,6 +39,6 @@ extension Google.Robots.Meta.Tag.Crawler: Hashable {
     }
 }
 
-extension Google.Robots.Meta.Tag.Crawler: CustomStringConvertible {
+extension Google.RobotsMetaTag.Crawler: CustomStringConvertible {
     public var description: String { name }
 }

@@ -1,5 +1,5 @@
-extension Google.Robots.Meta {
-    @frozen public struct Tag: Sendable, Hashable {
+extension Google {
+    @frozen public struct RobotsMetaTag: Sendable, Hashable {
         public var crawler: Crawler?
         public var directives: [Directive]
 
@@ -10,7 +10,7 @@ extension Google.Robots.Meta {
     }
 }
 
-extension Google.Robots.Meta.Tag {
+extension Google.RobotsMetaTag {
     public static let header = "X-Robots-Tag"
 
     public static let robots = "robots"
@@ -24,7 +24,7 @@ extension Google.Robots.Meta.Tag {
     }
 }
 
-extension Google.Robots.Meta.Tag: CustomStringConvertible {
+extension Google.RobotsMetaTag: CustomStringConvertible {
     public var description: String {
         guard let crawler else { return content }
         return "\(crawler): \(content)"

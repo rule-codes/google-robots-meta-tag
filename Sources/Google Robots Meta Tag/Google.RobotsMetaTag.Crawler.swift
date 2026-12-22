@@ -1,5 +1,5 @@
 extension Google.RobotsMetaTag {
-    @frozen public struct Crawler: Sendable {
+    @frozen public struct Crawler {
         public let name: String
 
         public init?(_ name: String) {

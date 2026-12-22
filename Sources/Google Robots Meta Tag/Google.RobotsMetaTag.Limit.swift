@@ -1,5 +1,5 @@
 extension Google.RobotsMetaTag {
-    @frozen public enum Limit: Sendable, Hashable {
+    @frozen public enum Limit: Hashable {
         case unlimited
         case maximum(UInt)
     }

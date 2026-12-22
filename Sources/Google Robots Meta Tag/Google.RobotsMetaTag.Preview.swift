@@ -1,5 +1,5 @@
 extension Google.RobotsMetaTag {
-    @frozen public enum Preview: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Preview: String, Hashable, CaseIterable {
         case none
         case standard
         case large

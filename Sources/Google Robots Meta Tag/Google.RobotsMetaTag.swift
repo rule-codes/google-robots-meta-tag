@@ -1,5 +1,5 @@
 extension Google {
-    @frozen public struct RobotsMetaTag: Sendable, Hashable {
+    @frozen public struct RobotsMetaTag: Hashable {
         public var crawler: Crawler?
         public var directives: [Directive]
 

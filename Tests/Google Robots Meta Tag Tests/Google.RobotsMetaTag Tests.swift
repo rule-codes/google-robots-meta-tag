@@ -56,6 +56,13 @@ extension `Google.RobotsMetaTag Tests`.Test.Unit {
     }
 
     @Test
+    func `a crawler's name is the same in any case, in a set too`() throws {
+        let named = try #require(Google.RobotsMetaTag.Crawler("GoogleBot"))
+        #expect(named == .googlebot)
+        #expect(Set([named, .googlebot, .googlebotNews]).count == 2)
+    }
+
+    @Test
     func `a tag scoped to a user agent`() throws {
         let tag = try Google.RobotsMetaTag(parsing: "googlebot: noindex, nofollow")
         #expect(tag.crawler == .googlebot)

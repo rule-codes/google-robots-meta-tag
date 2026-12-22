@@ -4,6 +4,13 @@ Use this package when you write or read the indexing rules Google documents for 
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/google-robots-meta-tag", branch: "main")`
+- `.product(name: "Google Robots Meta Tag", package: "google-robots-meta-tag")`
+
 ## Products
 
 - `Google Robots Meta Tag` (library)

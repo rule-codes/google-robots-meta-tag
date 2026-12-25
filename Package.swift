@@ -15,12 +15,12 @@ let package = Package(
         .library(name: "Google Robots Meta Tag", targets: ["Google Robots Meta Tag"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/google", branch: "main")
+        .package(url: "https://github.com/rule-codes/google-publications", branch: "main")
     ],
     targets: [
         .target(
             name: "Google Robots Meta Tag",
-            dependencies: [.product(name: "Google", package: "google")]
+            dependencies: [.product(name: "Google", package: "google-publications")]
         ),
         .testTarget(
             name: "Google Robots Meta Tag Tests",

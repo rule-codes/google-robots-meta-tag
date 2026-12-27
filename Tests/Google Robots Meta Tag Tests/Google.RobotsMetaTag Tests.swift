@@ -90,7 +90,7 @@ extension `Google.RobotsMetaTag Tests`.Test.Unit {
     }
 
     @Test(arguments: [
-        Google.RobotsMetaTag.Limit.unlimited, .maximum(0), .maximum(1), .maximum(160), .maximum(.max),
+        Google.RobotsMetaTag.Limit.unlimited, .maximum(0), .maximum(1), .maximum(9), .maximum(160), .maximum(.max),
     ])
     func `numeric limits round trip`(limit: Google.RobotsMetaTag.Limit) throws {
         for directive in [Google.RobotsMetaTag.Directive.maxSnippet(limit), .maxVideoPreview(limit)] {
@@ -131,11 +131,15 @@ extension `Google.RobotsMetaTag Tests`.Test.Unit {
         ("googlebot: noindex, otherbot: nofollow", .unknown("otherbot")),
         ("max-snippet", .missingValue("max-snippet")),
         ("max-snippet:", .missingValue("max-snippet")),
+        ("max-image-preview", .missingValue("max-image-preview")),
+        ("max-image-preview:", .missingValue("max-image-preview")),
         ("unavailable_after", .missingValue("unavailable_after")),
         ("noindex: yes", .unexpectedValue("noindex")),
         ("max-snippet:-2", .invalidLimit("-2")),
         ("max-snippet:-0", .invalidLimit("-0")),
         ("max-snippet:+5", .invalidLimit("+5")),
+        ("max-snippet:1/", .invalidLimit("1/")),
+        ("max-snippet:1:", .invalidLimit("1:")),
         ("max-video-preview:ten", .invalidLimit("ten")),
         ("max-snippet:99999999999999999999999", .invalidLimit("99999999999999999999999")),
         ("max-image-preview:huge", .invalidPreview("huge")),

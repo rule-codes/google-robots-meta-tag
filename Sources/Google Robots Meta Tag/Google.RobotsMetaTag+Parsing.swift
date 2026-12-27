@@ -87,13 +87,11 @@ extension Google.RobotsMetaTag {
 }
 
 extension Google.RobotsMetaTag.Directive {
-    static let names: [String: Google.RobotsMetaTag.Directive] = Dictionary(
-        uniqueKeysWithValues: [
-            Self.all, .noindex, .nofollow, .none, .nosnippet, .indexifembedded,
-            .maxSnippet(.unlimited), .maxImagePreview(.standard), .maxVideoPreview(.unlimited),
-            .notranslate, .noimageindex, .unavailableAfter(""),
-        ].map { ($0.name, $0) }
-    )
+    static let names: [String: Google.RobotsMetaTag.Directive] = [
+        Self.all, .noindex, .nofollow, .none, .nosnippet, .indexifembedded,
+        .maxSnippet(.unlimited), .maxImagePreview(.standard), .maxVideoPreview(.unlimited),
+        .notranslate, .noimageindex, .unavailableAfter(""),
+    ].reduce(into: [:]) { $0[$1.name] = $1 }
 }
 
 extension Google.RobotsMetaTag.Limit {
@@ -102,7 +100,7 @@ extension Google.RobotsMetaTag.Limit {
             self = .unlimited
             return
         }
-        guard !text.isEmpty, text.utf8.allSatisfy({ (UInt8(ascii: "0")...UInt8(ascii: "9")).contains($0) }),
+        guard !text.isEmpty, text.utf8.allSatisfy({ $0 >= UInt8(ascii: "0") && $0 <= UInt8(ascii: "9") }),
             let maximum = UInt(text)
         else { return nil }
         self = .maximum(maximum)

@@ -1,10 +1,12 @@
 # google-robots-meta-tag
 
+Not affiliated with or endorsed by Google.
+
 Use this package when you write or read the indexing rules Google documents for the robots meta tag and the X-Robots-Tag HTTP header (https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag).
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 

@@ -16,7 +16,7 @@ extension Google.RobotsMetaTag {
     public static let robots = "robots"
 
     public var content: String {
-        directives.map(\.description).joined(separator: ", ")
+        directives.map { $0.description }.joined(separator: ", ")
     }
 
     public var name: String {
